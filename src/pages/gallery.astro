@@ -1,19 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-// Placeholder gallery items - replace with real images later
+// Gallery items - images live in /public. Add new pieces here.
 const galleryItems = [
   { id: 0, title: 'Turtle with Hoju jewels', category: 'Traditional', src: '/turtle-hoju-jewels.jpg' },
   { id: 1, title: 'Dog and flowers', category: 'Traditional', src: '/dog-flowers.jpg' },
-  { id: 2, title: 'Japanese Dragon', category: 'Traditional', src: '/placeholder1.jpg' },
-  { id: 3, title: 'Koi Fish', category: 'Japanese', src: '/placeholder2.jpg' },
-  { id: 4, title: 'Cherry Blossom', category: 'Nature', src: '/placeholder3.jpg' },
-  { id: 5, title: 'Samurai Portrait', category: 'Traditional', src: '/placeholder4.jpg' },
-  { id: 6, title: 'Geisha', category: 'Japanese', src: '/placeholder5.jpg' },
-  { id: 7, title: 'Phoenix', category: 'Mythology', src: '/placeholder6.jpg' },
-  { id: 8, title: 'Wave Pattern', category: 'Traditional', src: '/placeholder7.jpg' },
-  { id: 9, title: 'Lotus Flower', category: 'Nature', src: '/placeholder8.jpg' },
-  { id: 10, title: 'Oni Mask', category: 'Japanese', src: '/placeholder9.jpg' },
 ];
 
 const categories = ['All', ...new Set(galleryItems.map(item => item.category))];
@@ -24,18 +15,20 @@ const categories = ['All', ...new Set(galleryItems.map(item => item.category))];
     <h1>Gallery</h1>
     <p class="subtitle">A collection of our finest work. Each piece tells a story.</p>
     
-    <div class="filter-buttons">
-      {categories.map(cat => (
-        <button class={`filter-btn ${cat === 'All' ? 'active' : ''}`} data-category={cat}>
-          {cat}
-        </button>
-      ))}
-    </div>
+    {categories.length > 2 && (
+      <div class="filter-buttons">
+        {categories.map(cat => (
+          <button class={`filter-btn ${cat === 'All' ? 'active' : ''}`} data-category={cat}>
+            {cat}
+          </button>
+        ))}
+      </div>
+    )}
     
     <div class="gallery-grid">
       {galleryItems.map(item => (
         <div class="gallery-item" data-category={item.category} data-src={item.src} data-title={item.title}>
-          <img src={item.src} alt={item.title} />
+          <img src={item.src} alt={item.title} loading="lazy" />
           <div class="overlay">
             <h3>{item.title}</h3>
             <p>{item.category}</p>
