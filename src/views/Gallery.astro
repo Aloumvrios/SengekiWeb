@@ -66,13 +66,13 @@ const categoryLabel = (cat: string) => (cat === 'all' ? t.all : categoryLabels[c
     
     <div class="gallery-grid">
       {galleryItems.map(item => (
-        <div class="gallery-item" data-category={item.category} data-src={item.src} data-title={item.title[lang]}>
+        <figure class="gallery-item" data-category={item.category} data-src={item.src} data-title={item.title[lang]}>
           <img src={item.src} alt={item.title[lang]} loading="lazy" />
-          <div class="overlay">
-            <h3>{item.title[lang]}</h3>
-            <p>{categoryLabel(item.category)}</p>
-          </div>
-        </div>
+          <figcaption>
+            <span class="item-title">{item.title[lang]}</span>
+            <span class="item-category">{categoryLabel(item.category)}</span>
+          </figcaption>
+        </figure>
       ))}
     </div>
   </div>
@@ -116,52 +116,52 @@ const categoryLabel = (cat: string) => (cat === 'all' ? t.all : categoryLabels[c
       border-color: var(--accent-color);
     }
     
+    /* Masonry layout: photos keep their natural shape */
     .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 1.5rem;
+      columns: 3 300px;
+      column-gap: 1.5rem;
     }
     
     .gallery-item {
-      position: relative;
-      aspect-ratio: 1;
-      background-color: var(--secondary-color);
-      border-radius: 8px;
-      overflow: hidden;
-      cursor: pointer;
-      border: 1px solid var(--border-color);
+      break-inside: avoid;
+      margin: 0 0 1.5rem;
+      cursor: zoom-in;
     }
     
     .gallery-item img {
+      display: block;
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      transition: border-color 0.3s, filter 0.3s;
     }
     
-    .overlay {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: linear-gradient(transparent, rgba(0,0,0,0.9));
-      padding: 1.5rem;
-      transform: translateY(100%);
-      transition: transform 0.3s;
+    .gallery-item:hover img {
+      border-color: var(--accent-color);
+      filter: brightness(1.08);
     }
     
-    .gallery-item:hover .overlay {
-      transform: translateY(0);
+    figcaption {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding: 0.6rem 0.15rem 0;
     }
     
-    .overlay h3 {
+    .item-title {
+      font-family: var(--font-display);
       color: var(--accent-color);
-      margin-bottom: 0.25rem;
-      font-size: 1.2rem;
+      font-size: 1.1rem;
     }
     
-    .overlay p {
-      color: #ccc;
-      font-size: 0.9rem;
+    .item-category {
+      color: #999;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
     }
     
     /* Lightbox styles */

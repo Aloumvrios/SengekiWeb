@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Seal from '../components/Seal.astro';
 import { type Lang, localizePath } from '../i18n';
 
 interface Props {
@@ -59,6 +60,7 @@ const t = text[lang];
 <BaseLayout title={t.title} lang={lang}>
   <div class="hero">
     <div class="container">
+      <Seal size={72} class="hero-seal" />
       <h1>Nicolau Tattoos</h1>
       <p class="tagline">{t.tagline}</p>
       <div class="cta-buttons">
@@ -68,6 +70,8 @@ const t = text[lang];
     </div>
   </div>
   
+  <div class="wave-band" aria-hidden="true"></div>
+
   <section class="features container">
     <h2>{t.whatWeDo}</h2>
     <div class="feature-grid">
@@ -93,8 +97,21 @@ const t = text[lang];
     }
     
     .hero h1 {
-      font-size: 3.5rem;
-      margin-bottom: 0.5rem;
+      font-size: 4rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      line-height: 1.15;
+    }
+
+    .hero-seal {
+      display: block;
+      margin: 0 auto 1.5rem;
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 3rem;
+      }
     }
     
     .tagline {

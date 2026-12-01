@@ -1,4 +1,7 @@
 ---
+import '@fontsource/noto-serif-display/600.css';
+import '@fontsource/noto-serif-display/700.css';
+import Seal from '../components/Seal.astro';
 import { type Lang, languages, localizePath, neutralPath } from '../i18n';
 
 interface Props {
@@ -57,6 +60,10 @@ const link = (p: string) => localizePath(p, lang);
         --accent-color: #c9a66b;
         --secondary-color: #1a1a1a;
         --border-color: #333;
+        --vermilion: #b8321f;
+        --font-display: 'Noto Serif Display', Georgia, 'Times New Roman', serif;
+        /* Seigaiha (blue-ocean-wave) pattern tile */
+        --seigaiha: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'><g fill='%230a0a0a' stroke='%23c9a66b' stroke-width='1.4'><circle cx='0' cy='0' r='38'/><circle cx='0' cy='0' r='30'/><circle cx='0' cy='0' r='22'/><circle cx='0' cy='0' r='14'/><circle cx='0' cy='0' r='6'/><circle cx='80' cy='0' r='38'/><circle cx='80' cy='0' r='30'/><circle cx='80' cy='0' r='22'/><circle cx='80' cy='0' r='14'/><circle cx='80' cy='0' r='6'/><circle cx='40' cy='20' r='38'/><circle cx='40' cy='20' r='30'/><circle cx='40' cy='20' r='22'/><circle cx='40' cy='20' r='14'/><circle cx='40' cy='20' r='6'/><circle cx='0' cy='40' r='38'/><circle cx='0' cy='40' r='30'/><circle cx='0' cy='40' r='22'/><circle cx='0' cy='40' r='14'/><circle cx='0' cy='40' r='6'/><circle cx='80' cy='40' r='38'/><circle cx='80' cy='40' r='30'/><circle cx='80' cy='40' r='22'/><circle cx='80' cy='40' r='14'/><circle cx='80' cy='40' r='6'/></g></svg>");
       }
       
       * {
@@ -74,19 +81,51 @@ const link = (p: string) => localizePath(p, lang);
       
       nav {
         background-color: var(--secondary-color);
-        padding: 1rem 2rem;
+        padding: 0.75rem 2rem;
         position: sticky;
         top: 0;
         z-index: 100;
         border-bottom: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
       }
-      
+
+      nav a.brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 1.25rem;
+        letter-spacing: 0.02em;
+        color: var(--text-color);
+      }
+
+      nav a.brand:hover {
+        color: var(--text-color);
+      }
+
       nav ul {
         list-style: none;
         display: flex;
         gap: 2rem;
-        justify-content: center;
+        align-items: center;
         flex-wrap: wrap;
+      }
+
+      @media (max-width: 760px) {
+        nav {
+          justify-content: center;
+          flex-direction: column;
+          gap: 0.6rem;
+        }
+
+        nav ul {
+          justify-content: center;
+        }
       }
       
       nav a {
@@ -129,13 +168,31 @@ const link = (p: string) => localizePath(p, lang);
       main {
         min-height: calc(100vh - 60px);
       }
-      
+
+      /* Thin band of wave pattern, faded at both ends */
+      .wave-band {
+        height: 32px;
+        background-image: var(--seigaiha);
+        background-size: 48px 24px;
+        background-position: center bottom;
+        opacity: 0.22;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+      }
+
       footer {
         background-color: var(--secondary-color);
-        padding: 2rem;
+        padding: 2.5rem 2rem 2rem;
         text-align: center;
         border-top: 1px solid var(--border-color);
+      }
+
+      .footer-band {
         margin-top: 4rem;
+      }
+
+      footer .seal {
+        margin-bottom: 1rem;
       }
       
       .footer-links {
@@ -156,6 +213,24 @@ const link = (p: string) => localizePath(p, lang);
       h1, h2, h3 {
         color: var(--accent-color);
         margin-bottom: 1rem;
+        font-family: var(--font-display);
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+
+      /* Page titles: centred, with a short vermilion rule underneath */
+      .container > h1 {
+        text-align: center;
+        font-size: 2.6rem;
+      }
+
+      .container > h1::after {
+        content: '';
+        display: block;
+        width: 48px;
+        height: 3px;
+        background-color: var(--vermilion);
+        margin: 0.6rem auto 0;
       }
       
       a {
@@ -165,6 +240,10 @@ const link = (p: string) => localizePath(p, lang);
   </head>
   <body>
     <nav>
+      <a href={link('/')} class="brand">
+        <Seal size={36} />
+        <span>Nicolau Tattoos</span>
+      </a>
       <ul>
         <li><a href={link('/')}>{t.home}</a></li>
         <li><a href={link('/gallery')}>{t.gallery}</a></li>
@@ -182,7 +261,9 @@ const link = (p: string) => localizePath(p, lang);
       <slot />
     </main>
     
+    <div class="wave-band footer-band" aria-hidden="true"></div>
     <footer>
+      <Seal size={44} />
       <p class="footer-links">
         <a href="https://www.instagram.com/nicolau_tattoos/" target="_blank" rel="noopener">@nicolau_tattoos</a>
         &middot; {t.location}
