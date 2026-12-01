@@ -1,0 +1,350 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const instagramUrl = 'https://www.instagram.com/nicolau_tattoos/';
+const instagramDm = 'https://ig.me/m/nicolau_tattoos';
+const email = 'nicolaukonstantinos@gmail.com';
+
+const text = {
+  en: {
+    title: 'Contact & Booking - Nicolau Tattoos, Nea Smyrni',
+    description: 'Book a tattoo with Nicolau Tattoos in Nea Smyrni, Athens. Message on Instagram to book.',
+    heading: 'Get In Touch',
+    subtitle: "Ready to start your next piece? Let's talk.",
+    contactInfo: 'Contact Information',
+    locationHeading: '📍 Studio Location',
+    location: ['Nea Smyrni, Attica', 'Greece'],
+    emailHeading: '📧 Email',
+    instagramHeading: '📷 Instagram',
+    dmsOpen: 'DMs open for bookings',
+    hoursHeading: '🕐 Hours',
+    hours: [
+      'Tuesday - Saturday: 12:00 - 20:00',
+      'Sunday - Monday: By Appointment',
+      'Walk-ins: Welcome (availability permitting)',
+    ],
+    followHeading: 'Follow My Work',
+    bookHeading: 'Book a Session',
+    bookIntro: 'The easiest way to book is a direct message on Instagram. To get things moving quickly, include:',
+    checklist: [
+      'Your idea and any meaning behind it',
+      'Placement on the body (e.g., forearm, back, chest)',
+      'Approximate size (e.g., 10cm x 15cm)',
+      'Reference images, if you have any',
+      "Whether it's your first tattoo",
+      'Your general availability',
+    ],
+    dmButton: 'Message me on Instagram',
+    noInstagram: 'Not on Instagram? Email',
+    faqHeading: 'Frequently Asked Questions',
+    faq: [
+      {
+        q: 'Do you require a deposit?',
+        a: 'Yes, a deposit is required to secure your appointment. This is deducted from the final price and is non-refundable if you cancel without 48 hours notice.',
+      },
+      {
+        q: "What's your pricing?",
+        a: 'Pricing varies based on size, complexity, and placement. Minimum charge is [X]. Hourly rate is [X]. Custom quotes provided after consultation.',
+      },
+      {
+        q: 'Do you do walk-ins?',
+        a: 'Walk-ins are welcome based on availability. For larger pieces or specific designs, appointments are recommended.',
+      },
+      {
+        q: 'How should I prepare?',
+        a: "Get a good night's sleep, eat before your appointment, stay hydrated, and avoid alcohol 24 hours before. Wear appropriate clothing for the placement area.",
+      },
+    ],
+  },
+  el: {
+    title: 'Επικοινωνία & Ραντεβού - Nicolau Tattoos, Νέα Σμύρνη',
+    description: 'Κλείστε ραντεβού για τατουάζ στο Nicolau Tattoos στη Νέα Σμύρνη, Αθήνα. Στείλτε μήνυμα στο Instagram.',
+    heading: 'Επικοινωνία',
+    subtitle: 'Έτοιμοι για το επόμενο κομμάτι σας; Ας μιλήσουμε.',
+    contactInfo: 'Στοιχεία Επικοινωνίας',
+    locationHeading: '📍 Τοποθεσία',
+    location: ['Νέα Σμύρνη, Αττική', 'Ελλάδα'],
+    emailHeading: '📧 Email',
+    instagramHeading: '📷 Instagram',
+    dmsOpen: 'ανοιχτά DM για ραντεβού',
+    hoursHeading: '🕐 Ωράριο',
+    hours: [
+      'Τρίτη - Σάββατο: 12:00 - 20:00',
+      'Κυριακή - Δευτέρα: Κατόπιν ραντεβού',
+      'Walk-ins: Ευπρόσδεκτα (ανάλογα με τη διαθεσιμότητα)',
+    ],
+    followHeading: 'Δείτε τη Δουλειά μου',
+    bookHeading: 'Κλείστε Ραντεβού',
+    bookIntro: 'Ο ευκολότερος τρόπος για να κλείσετε ραντεβού είναι ένα μήνυμα στο Instagram. Για να προχωρήσουμε γρήγορα, γράψτε μου:',
+    checklist: [
+      'Την ιδέα σας και τι σημαίνει για εσάς',
+      'Το σημείο του σώματος (π.χ. αντιβράχιο, πλάτη, στήθος)',
+      'Το περίπου μέγεθος (π.χ. 10cm x 15cm)',
+      'Εικόνες αναφοράς, αν έχετε',
+      'Αν είναι το πρώτο σας τατουάζ',
+      'Πότε είστε γενικά διαθέσιμοι',
+    ],
+    dmButton: 'Στείλτε μου μήνυμα στο Instagram',
+    noInstagram: 'Δεν έχετε Instagram; Στείλτε email στο',
+    faqHeading: 'Συχνές Ερωτήσεις',
+    faq: [
+      {
+        q: 'Χρειάζεται προκαταβολή;',
+        a: 'Ναι, απαιτείται προκαταβολή για να κλειδώσει το ραντεβού σας. Αφαιρείται από την τελική τιμή και δεν επιστρέφεται αν ακυρώσετε με λιγότερο από 48 ώρες προειδοποίηση.',
+      },
+      {
+        q: 'Πόσο κοστίζει ένα τατουάζ;',
+        a: 'Η τιμή εξαρτάται από το μέγεθος, την πολυπλοκότητα και το σημείο. Ελάχιστη χρέωση: [X]. Χρέωση ανά ώρα: [X]. Ακριβής προσφορά δίνεται μετά από συζήτηση.',
+      },
+      {
+        q: 'Δέχεστε walk-ins;',
+        a: 'Τα walk-ins είναι ευπρόσδεκτα ανάλογα με τη διαθεσιμότητα. Για μεγαλύτερα κομμάτια ή συγκεκριμένα σχέδια, προτείνεται να κλείσετε ραντεβού.',
+      },
+      {
+        q: 'Πώς να προετοιμαστώ;',
+        a: 'Κοιμηθείτε καλά το προηγούμενο βράδυ, φάτε πριν το ραντεβού, πίνετε αρκετό νερό και αποφύγετε το αλκοόλ για 24 ώρες πριν. Φορέστε ρούχα που αφήνουν εύκολη πρόσβαση στο σημείο του τατουάζ.',
+      },
+    ],
+  },
+};
+
+const t = text[lang];
+---
+
+<BaseLayout title={t.title} description={t.description} lang={lang}>
+  <div class="container">
+    <h1>{t.heading}</h1>
+    <p class="subtitle">{t.subtitle}</p>
+    
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h2>{t.contactInfo}</h2>
+        
+        <div class="info-item">
+          <h3>{t.locationHeading}</h3>
+          <p>{t.location[0]}<br/>{t.location[1]}</p>
+        </div>
+        
+        <div class="info-item">
+          <h3>{t.emailHeading}</h3>
+          <p><a href={`mailto:${email}`}>{email}</a></p>
+        </div>
+        
+        <div class="info-item">
+          <h3>{t.instagramHeading}</h3>
+          <p><a href={instagramUrl} target="_blank" rel="noopener">@nicolau_tattoos</a> &mdash; {t.dmsOpen}</p>
+        </div>
+        
+        <div class="info-item">
+          <h3>{t.hoursHeading}</h3>
+          <p>{t.hours.map((line, i) => <>{i > 0 && <br/>}{line}</>)}</p>
+        </div>
+        
+        <div class="social-links">
+          <h3>{t.followHeading}</h3>
+          <div class="social-buttons">
+            <a href={instagramUrl} class="social-btn" target="_blank" rel="noopener">Instagram</a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="booking-card">
+        <h2>{t.bookHeading}</h2>
+        <p class="booking-intro">{t.bookIntro}</p>
+        <ul class="booking-checklist">
+          {t.checklist.map(item => <li>{item}</li>)}
+        </ul>
+        <a href={instagramDm} class="dm-btn" target="_blank" rel="noopener">{t.dmButton}</a>
+        <p class="booking-alt">
+          {t.noInstagram} <a href={`mailto:${email}`}>{email}</a>
+        </p>
+      </div>
+    </div>
+    
+    <section class="faq">
+      <h2>{t.faqHeading}</h2>
+      <div class="faq-grid">
+        {t.faq.map(item => (
+          <div class="faq-item">
+            <h3>{item.q}</h3>
+            <p>{item.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+  
+  <style>
+    .subtitle {
+      color: #ccc;
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+    
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 4rem;
+    }
+    
+    .contact-info h2,
+    .booking-card h2 {
+      margin-bottom: 1.5rem;
+    }
+    
+    .info-item {
+      margin-bottom: 2rem;
+    }
+    
+    .info-item h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+    
+    .info-item p {
+      color: #ddd;
+    }
+    
+    .info-item a {
+      color: var(--accent-color);
+      text-decoration: none;
+    }
+    
+    .info-item a:hover {
+      text-decoration: underline;
+    }
+    
+    .social-links {
+      margin-top: 2rem;
+    }
+    
+    .social-links h3 {
+      margin-bottom: 1rem;
+    }
+    
+    .social-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    
+    .social-btn {
+      padding: 0.5rem 1rem;
+      background-color: var(--secondary-color);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      color: var(--text-color);
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    
+    .social-btn:hover {
+      background-color: var(--accent-color);
+      color: var(--bg-color);
+      border-color: var(--accent-color);
+    }
+    
+    .booking-card {
+      background-color: var(--secondary-color);
+      padding: 2rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      align-self: start;
+    }
+    
+    .booking-intro {
+      color: #ddd;
+      margin-bottom: 1rem;
+    }
+    
+    .booking-checklist {
+      list-style: none;
+      margin-bottom: 2rem;
+    }
+    
+    .booking-checklist li {
+      color: #ddd;
+      padding: 0.35rem 0 0.35rem 1.5rem;
+      position: relative;
+    }
+    
+    .booking-checklist li::before {
+      content: "✓";
+      color: var(--accent-color);
+      position: absolute;
+      left: 0;
+    }
+    
+    .dm-btn {
+      display: block;
+      width: 100%;
+      padding: 1rem;
+      background-color: var(--accent-color);
+      color: var(--bg-color);
+      border-radius: 4px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      transition: background-color 0.3s;
+    }
+    
+    .dm-btn:hover {
+      background-color: #d4b577;
+    }
+    
+    .booking-alt {
+      margin-top: 1rem;
+      color: #999;
+      font-size: 0.9rem;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+    
+    .faq {
+      padding-top: 3rem;
+      border-top: 1px solid var(--border-color);
+    }
+    
+    .faq h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    
+    .faq-item {
+      background-color: var(--secondary-color);
+      padding: 1.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+    
+    .faq-item h3 {
+      margin-bottom: 0.75rem;
+      font-size: 1.1rem;
+    }
+    
+    .faq-item p {
+      color: #ddd;
+    }
+    
+    @media (max-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</BaseLayout>

@@ -1,21 +1,56 @@
 ---
+import { type Lang, languages, localizePath, neutralPath } from '../i18n';
+
 interface Props {
   title: string;
   description?: string;
+  lang?: Lang;
 }
 
-const { title, description = "Sengeki Tattoo Studio" } = Astro.props;
+const ui = {
+  en: {
+    description: 'Nicolau Tattoos - Japanese traditional and custom tattoos in Nea Smyrni, Athens.',
+    home: 'Home',
+    gallery: 'Gallery',
+    about: 'About',
+    contact: 'Contact',
+    location: 'Nea Smyrni, Attica',
+    rights: 'All rights reserved.',
+  },
+  el: {
+    description: 'Nicolau Tattoos - Ιαπωνικά παραδοσιακά και custom τατουάζ στη Νέα Σμύρνη, Αθήνα.',
+    home: 'Αρχική',
+    gallery: 'Γκαλερί',
+    about: 'Σχετικά',
+    contact: 'Επικοινωνία',
+    location: 'Νέα Σμύρνη, Αττική',
+    rights: 'Με επιφύλαξη παντός δικαιώματος.',
+  },
+};
+
+const { title, lang = 'en' } = Astro.props;
+const t = ui[lang];
+const description = Astro.props.description ?? t.description;
+
+// Same page in the other language, for the switcher and hreflang tags
+const path = neutralPath(Astro.url.pathname);
+const otherLang: Lang = lang === 'en' ? 'el' : 'en';
+const otherHref = localizePath(path, otherLang);
+const link = (p: string) => localizePath(p, lang);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
-    <style>
+    {(Object.keys(languages) as Lang[]).map(l => (
+      <link rel="alternate" hreflang={l} href={localizePath(path, l)} />
+    ))}
+    <style is:global>
       :root {
         --bg-color: #0a0a0a;
         --text-color: #f5f5f5;
@@ -65,6 +100,32 @@ const { title, description = "Sengeki Tattoo Studio" } = Astro.props;
         color: var(--accent-color);
       }
       
+      @media (max-width: 480px) {
+        nav {
+          padding: 0.85rem 0.75rem;
+        }
+
+        nav ul {
+          gap: 0.4rem 1rem;
+        }
+
+        nav a {
+          font-size: 0.9rem;
+        }
+      }
+
+      nav a.lang-switch {
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        padding: 0.15rem 0.5rem;
+        font-size: 0.85rem;
+        letter-spacing: 0.05em;
+      }
+
+      nav a.lang-switch:hover {
+        border-color: var(--accent-color);
+      }
+
       main {
         min-height: calc(100vh - 60px);
       }
@@ -77,6 +138,15 @@ const { title, description = "Sengeki Tattoo Studio" } = Astro.props;
         margin-top: 4rem;
       }
       
+      .footer-links {
+        margin-bottom: 0.5rem;
+        color: #ccc;
+      }
+
+      .footer-links a {
+        text-decoration: none;
+      }
+
       .container {
         max-width: 1200px;
         margin: 0 auto;
@@ -96,10 +166,15 @@ const { title, description = "Sengeki Tattoo Studio" } = Astro.props;
   <body>
     <nav>
       <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/gallery">Gallery</a></li>
-        <li><a href="/bio">About</a></li>
-        <li><a href="/contact">Contact</a></li>
+        <li><a href={link('/')}>{t.home}</a></li>
+        <li><a href={link('/gallery')}>{t.gallery}</a></li>
+        <li><a href={link('/bio')}>{t.about}</a></li>
+        <li><a href={link('/contact')}>{t.contact}</a></li>
+        <li>
+          <a href={otherHref} class="lang-switch" hreflang={otherLang} lang={otherLang} title={languages[otherLang]}>
+            {otherLang.toUpperCase()}
+          </a>
+        </li>
       </ul>
     </nav>
     
@@ -108,7 +183,11 @@ const { title, description = "Sengeki Tattoo Studio" } = Astro.props;
     </main>
     
     <footer>
-      <p>&copy; {new Date().getFullYear()} Sengeki Tattoo Studio. All rights reserved.</p>
+      <p class="footer-links">
+        <a href="https://www.instagram.com/nicolau_tattoos/" target="_blank" rel="noopener">@nicolau_tattoos</a>
+        &middot; {t.location}
+      </p>
+      <p>&copy; {new Date().getFullYear()} Nicolau Tattoos. {t.rights}</p>
     </footer>
   </body>
 </html>
