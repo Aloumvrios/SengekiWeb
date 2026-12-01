@@ -1,7 +1,6 @@
 ---
 import '@fontsource/noto-serif-display/600.css';
 import '@fontsource/noto-serif-display/700.css';
-import Seal from '../components/Seal.astro';
 import { type Lang, languages, localizePath, neutralPath } from '../i18n';
 
 interface Props {
@@ -96,7 +95,6 @@ const link = (p: string) => localizePath(p, lang);
       nav a.brand {
         display: flex;
         align-items: center;
-        gap: 0.75rem;
         font-family: var(--font-display);
         font-weight: 600;
         font-size: 1.25rem;
@@ -191,9 +189,6 @@ const link = (p: string) => localizePath(p, lang);
         margin-top: 4rem;
       }
 
-      footer .seal {
-        margin-bottom: 1rem;
-      }
       
       .footer-links {
         margin-bottom: 0.5rem;
@@ -241,8 +236,7 @@ const link = (p: string) => localizePath(p, lang);
   <body>
     <nav>
       <a href={link('/')} class="brand">
-        <Seal size={36} />
-        <span>Nicolau Tattoos</span>
+        Nicolau Tattoos
       </a>
       <ul>
         <li><a href={link('/')}>{t.home}</a></li>
@@ -263,7 +257,6 @@ const link = (p: string) => localizePath(p, lang);
     
     <div class="wave-band footer-band" aria-hidden="true"></div>
     <footer>
-      <Seal size={44} />
       <p class="footer-links">
         <a href="https://www.instagram.com/nicolau_tattoos/" target="_blank" rel="noopener">@nicolau_tattoos</a>
         &middot; {t.location}
