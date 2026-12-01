@@ -6,7 +6,7 @@ A static portfolio website for a professional tattoo artist, built with Astro.
 
 - 🖼️ **Gallery** - Filterable showcase of tattoo work
 - 📄 **Bio Page** - Artist background and credentials
-- 📞 **Contact Form** - Booking inquiries with detailed form
+- 📞 **Contact** - Booking via Instagram DM, with a checklist of what to include
 - 📱 **Responsive** - Works on all devices
 - ⚡ **Fast** - Static site, optimized for performance
 - 🎨 **Dark Theme** - Elegant dark design with gold accents
@@ -52,12 +52,10 @@ SengekiWeb/
 │   │   ├── index.astro         # Homepage
 │   │   ├── gallery.astro       # Gallery page
 │   │   ├── bio.astro           # Artist bio
-│   │   └── contact.astro       # Contact form
-│   ├── components/             # Reusable components
-│   └── assets/
-│       └── images/             # Image assets
+│   │   └── contact.astro       # Contact & booking info
 ├── public/
-│   └── favicon.svg
+│   ├── favicon.svg
+│   └── *.jpg                   # Gallery images
 ├── astro.config.mjs
 └── package.json
 ```
@@ -67,16 +65,16 @@ SengekiWeb/
 ### Update Content
 
 1. **Bio Page** (`src/pages/bio.astro`) - Replace placeholder text with real artist info
-2. **Contact Info** (`src/pages/contact.astro`) - Update address, email, phone, social links
+2. **Contact Info** (`src/pages/contact.astro`) - Location, email, Instagram, hours
 3. **Gallery** (`src/pages/gallery.astro`) - Add real images and update gallery items array
 
 ### Add Images
 
-Place images in `src/assets/images/` and update the gallery items:
+Place images in `public/` and add them to the gallery items in `src/pages/gallery.astro`:
 
 ```js
 const galleryItems = [
-  { id: 1, title: 'Dragon Back Piece', category: 'Japanese', src: '/images/dragon.jpg' },
+  { id: 2, title: 'Dragon Back Piece', category: 'Japanese', src: '/dragon.jpg' },
   // ...
 ];
 ```
@@ -102,12 +100,11 @@ wrangler pages deploy ./dist
 
 - [ ] Add real artist bio content
 - [ ] Add real gallery images
-- [ ] Configure contact form backend (Formspree, Netlify Forms, etc.)
-- [ ] Add social media links
+- [x] Booking via Instagram DM (no form backend needed)
+- [x] Add social media links
 - [ ] Optimize images for web
 - [ ] Add meta tags for SEO
-- [ ] Consider adding a lightbox for gallery
-- [ ] 
+- [x] Lightbox for gallery
 
 ## License
 

@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Contact & Booking - Sengeki Tattoo Studio, Nea Smyrni" description="Book a tattoo with Sengeki Tattoo Studio in Nea Smyrni, Athens. Send an inquiry or message on Instagram.">
+<BaseLayout title="Contact & Booking - Sengeki Tattoo Studio, Nea Smyrni" description="Book a tattoo with Sengeki Tattoo Studio in Nea Smyrni, Athens. Message on Instagram to book.">
   <div class="container">
     <h1>Get In Touch</h1>
     <p class="subtitle">Ready to start your next piece? Let's talk.</p>
@@ -43,56 +43,26 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
       </div>
       
-      <div class="contact-form-wrapper">
-        <h2>Booking Inquiry</h2>
-        <form class="contact-form" action="#" method="POST">
-          <div class="form-group">
-            <label for="name">Name *</label>
-            <input type="text" id="name" name="name" required />
-          </div>
-          
-          <div class="form-group">
-            <label for="email">Email *</label>
-            <input type="email" id="email" name="email" required />
-          </div>
-          
-          <div class="form-group">
-            <label for="phone">Phone</label>
-            <input type="tel" id="phone" name="phone" />
-          </div>
-          
-          <div class="form-group">
-            <label for="type">Tattoo Type</label>
-            <select id="type" name="type">
-              <option value="">Select...</option>
-              <option value="first-time">First Tattoo</option>
-              <option value="custom">Custom Design</option>
-              <option value="japanese">Japanese Traditional</option>
-              <option value="coverup">Cover-up</option>
-              <option value="other">Other</option>
-            </select>
-          </div>
-          
-          <div class="form-group">
-            <label for="placement">Placement</label>
-            <input type="text" id="placement" name="placement" placeholder="e.g., forearm, back, chest" />
-          </div>
-          
-          <div class="form-group">
-            <label for="size">Approximate Size</label>
-            <input type="text" id="size" name="size" placeholder="e.g., 10cm x 15cm" />
-          </div>
-          
-          <div class="form-group">
-            <label for="message">Tell Me About Your Idea *</label>
-            <textarea id="message" name="message" rows="6" required placeholder="Describe your concept, any reference images, meaning behind the design, etc."></textarea>
-          </div>
-          
-          <button type="submit" class="submit-btn">Send Inquiry</button>
-        </form>
-        
-        <p class="form-note">
-          * Required fields. I typically respond within 48 hours. Please include reference images if available.
+      <div class="booking-card">
+        <h2>Book a Session</h2>
+        <p class="booking-intro">
+          The easiest way to book is a direct message on Instagram. To get things
+          moving quickly, include:
+        </p>
+        <ul class="booking-checklist">
+          <li>Your idea and any meaning behind it</li>
+          <li>Placement on the body (e.g., forearm, back, chest)</li>
+          <li>Approximate size (e.g., 10cm x 15cm)</li>
+          <li>Reference images, if you have any</li>
+          <li>Whether it's your first tattoo</li>
+          <li>Your general availability</li>
+        </ul>
+        <a href="https://ig.me/m/nicolau_tattoos" class="dm-btn" target="_blank" rel="noopener">
+          Message me on Instagram
+        </a>
+        <p class="booking-alt">
+          Not on Instagram? Email
+          <a href="mailto:nicolaukonstantinos@gmail.com">nicolaukonstantinos@gmail.com</a>
         </p>
       </div>
     </div>
@@ -138,7 +108,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     }
     
     .contact-info h2,
-    .contact-form-wrapper h2 {
+    .booking-card h2 {
       margin-bottom: 1.5rem;
     }
     
@@ -194,65 +164,61 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       border-color: var(--accent-color);
     }
     
-    .contact-form-wrapper {
+    .booking-card {
       background-color: var(--secondary-color);
       padding: 2rem;
       border-radius: 8px;
       border: 1px solid var(--border-color);
+      align-self: start;
     }
     
-    .form-group {
-      margin-bottom: 1.5rem;
+    .booking-intro {
+      color: #ddd;
+      margin-bottom: 1rem;
     }
     
-    .form-group label {
+    .booking-checklist {
+      list-style: none;
+      margin-bottom: 2rem;
+    }
+    
+    .booking-checklist li {
+      color: #ddd;
+      padding: 0.35rem 0 0.35rem 1.5rem;
+      position: relative;
+    }
+    
+    .booking-checklist li::before {
+      content: "✓";
+      color: var(--accent-color);
+      position: absolute;
+      left: 0;
+    }
+    
+    .dm-btn {
       display: block;
-      margin-bottom: 0.5rem;
-      font-weight: 500;
-    }
-    
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 0.75rem;
-      background-color: var(--bg-color);
-      border: 1px solid var(--border-color);
-      border-radius: 4px;
-      color: var(--text-color);
-      font-family: inherit;
-      font-size: 1rem;
-    }
-    
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      outline: none;
-      border-color: var(--accent-color);
-    }
-    
-    .submit-btn {
       width: 100%;
       padding: 1rem;
       background-color: var(--accent-color);
       color: var(--bg-color);
-      border: none;
       border-radius: 4px;
-      font-size: 1rem;
+      font-size: 1.05rem;
       font-weight: 600;
-      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
       transition: background-color 0.3s;
     }
     
-    .submit-btn:hover {
+    .dm-btn:hover {
       background-color: #d4b577;
     }
     
-    .form-note {
+    .booking-alt {
       margin-top: 1rem;
       color: #999;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       text-align: center;
+      overflow-wrap: anywhere;
     }
     
     .faq {
