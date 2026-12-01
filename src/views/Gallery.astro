@@ -1,0 +1,275 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+// Category names shown on the filter buttons
+const categoryLabels: Record<string, { en: string; el: string }> = {
+  traditional: { en: 'Traditional', el: 'Παραδοσιακό' },
+};
+
+// Gallery items - images live in /public. Add new pieces here.
+const galleryItems = [
+  {
+    src: '/turtle-hoju-jewels.jpg',
+    category: 'traditional',
+    title: { en: 'Turtle with Hoju jewels', el: 'Χελώνα με πετράδια Hoju' },
+  },
+  {
+    src: '/dog-flowers.jpg',
+    category: 'traditional',
+    title: { en: 'Dog and flowers', el: 'Σκύλος με λουλούδια' },
+  },
+];
+
+const text = {
+  en: {
+    title: 'Gallery - Sengeki Tattoo Studio',
+    heading: 'Gallery',
+    subtitle: 'A collection of our finest work. Each piece tells a story.',
+    all: 'All',
+    close: 'Close',
+  },
+  el: {
+    title: 'Γκαλερί - Sengeki Tattoo Studio',
+    heading: 'Γκαλερί',
+    subtitle: 'Μια συλλογή από τις καλύτερες δουλειές μας. Κάθε κομμάτι λέει μια ιστορία.',
+    all: 'Όλα',
+    close: 'Κλείσιμο',
+  },
+};
+
+const t = text[lang];
+const categories = ['all', ...new Set(galleryItems.map(item => item.category))];
+const categoryLabel = (cat: string) => (cat === 'all' ? t.all : categoryLabels[cat]?.[lang] ?? cat);
+---
+
+<BaseLayout title={t.title} lang={lang}>
+  <div class="container">
+    <h1>{t.heading}</h1>
+    <p class="subtitle">{t.subtitle}</p>
+    
+    {categories.length > 2 && (
+      <div class="filter-buttons">
+        {categories.map(cat => (
+          <button class={`filter-btn ${cat === 'all' ? 'active' : ''}`} data-category={cat}>
+            {categoryLabel(cat)}
+          </button>
+        ))}
+      </div>
+    )}
+    
+    <div class="gallery-grid">
+      {galleryItems.map(item => (
+        <div class="gallery-item" data-category={item.category} data-src={item.src} data-title={item.title[lang]}>
+          <img src={item.src} alt={item.title[lang]} loading="lazy" />
+          <div class="overlay">
+            <h3>{item.title[lang]}</h3>
+            <p>{categoryLabel(item.category)}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+  
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox">
+    <span class="lightbox-close" role="button" aria-label={t.close}>&times;</span>
+    <img class="lightbox-img" src="" alt="" />
+    <div class="lightbox-caption"></div>
+  </div>
+  
+  <style>
+    .subtitle {
+      color: #ccc;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    
+    .filter-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    
+    .filter-btn {
+      padding: 0.5rem 1.5rem;
+      background-color: var(--secondary-color);
+      border: 1px solid var(--border-color);
+      color: var(--text-color);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .filter-btn:hover,
+    .filter-btn.active {
+      background-color: var(--accent-color);
+      color: var(--bg-color);
+      border-color: var(--accent-color);
+    }
+    
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 1;
+      background-color: var(--secondary-color);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+    }
+    
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.9));
+      padding: 1.5rem;
+      transform: translateY(100%);
+      transition: transform 0.3s;
+    }
+    
+    .gallery-item:hover .overlay {
+      transform: translateY(0);
+    }
+    
+    .overlay h3 {
+      color: var(--accent-color);
+      margin-bottom: 0.25rem;
+      font-size: 1.2rem;
+    }
+    
+    .overlay p {
+      color: #ccc;
+      font-size: 0.9rem;
+    }
+    
+    /* Lightbox styles */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.95);
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    
+    .lightbox.active {
+      display: flex;
+    }
+    
+    .lightbox-img {
+      max-width: 90%;
+      max-height: 80vh;
+      object-fit: contain;
+      cursor: zoom-in;
+    }
+    
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 40px;
+      color: #fff;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 1001;
+    }
+    
+    .lightbox-close:hover {
+      color: var(--accent-color);
+    }
+    
+    .lightbox-caption {
+      color: #fff;
+      margin-top: 1rem;
+      font-size: 1.2rem;
+      text-align: center;
+    }
+  </style>
+  
+  <script>
+    // Simple category filtering
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const category = btn.getAttribute('data-category');
+        
+        // Update active button
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        // Filter items
+        document.querySelectorAll('.gallery-item').forEach(item => {
+          if (category === 'all' || item.getAttribute('data-category') === category) {
+            item.style.display = 'block';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+    
+    // Lightbox functionality
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = lightbox.querySelector('.lightbox-img');
+    const lightboxCaption = lightbox.querySelector('.lightbox-caption');
+    const lightboxClose = lightbox.querySelector('.lightbox-close');
+    
+    // Open lightbox on gallery item click
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const src = item.getAttribute('data-src');
+        const title = item.getAttribute('data-title');
+        
+        lightboxImg.src = src;
+        lightboxImg.alt = title;
+        lightboxCaption.textContent = title;
+        lightbox.classList.add('active');
+      });
+    });
+    
+    // Close lightbox
+    lightboxClose.addEventListener('click', () => {
+      lightbox.classList.remove('active');
+    });
+    
+    // Close on background click
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        lightbox.classList.remove('active');
+      }
+    });
+    
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+        lightbox.classList.remove('active');
+      }
+    });
+  </script>
+</BaseLayout>

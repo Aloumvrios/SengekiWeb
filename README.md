@@ -10,6 +10,7 @@ A static portfolio website for a professional tattoo artist, built with Astro.
 - 📱 **Responsive** - Works on all devices
 - ⚡ **Fast** - Static site, optimized for performance
 - 🎨 **Dark Theme** - Elegant dark design with gold accents
+- 🇬🇷 **Bilingual** - English at `/`, Greek at `/el/`, with a language switcher in the nav
 
 ## Tech Stack
 
@@ -46,13 +47,17 @@ npm run preview
 ```
 SengekiWeb/
 ├── src/
+│   ├── i18n.ts                 # Language list and URL helpers
 │   ├── layouts/
-│   │   └── BaseLayout.astro    # Main layout with nav/footer
-│   ├── pages/
-│   │   ├── index.astro         # Homepage
-│   │   ├── gallery.astro       # Gallery page
-│   │   ├── bio.astro           # Artist bio
-│   │   └── contact.astro       # Contact & booking info
+│   │   └── BaseLayout.astro    # Nav, footer, language switcher
+│   ├── views/                  # Page content, English + Greek side by side
+│   │   ├── Home.astro
+│   │   ├── Gallery.astro
+│   │   ├── Bio.astro
+│   │   └── Contact.astro
+│   └── pages/                  # Routes - thin wrappers around views
+│       ├── index.astro, gallery.astro, bio.astro, contact.astro   # English
+│       └── el/                 # Greek (same files, lang="el")
 ├── public/
 │   ├── favicon.svg
 │   └── *.jpg                   # Gallery images
@@ -60,24 +65,30 @@ SengekiWeb/
 └── package.json
 ```
 
-## Customization
+## Editing Content
 
-### Update Content
+All text lives in the `text = { en: {...}, el: {...} }` object at the top of
+each file in `src/views/`. Edit both languages there; the English and Greek
+pages update together. Nav and footer text is in `src/layouts/BaseLayout.astro`.
 
-1. **Bio Page** (`src/pages/bio.astro`) - Replace placeholder text with real artist info
-2. **Contact Info** (`src/pages/contact.astro`) - Location, email, Instagram, hours
-3. **Gallery** (`src/pages/gallery.astro`) - Add real images and update gallery items array
+- **Bio** (`src/views/Bio.astro`) - replace the `[bracketed]` placeholders
+- **Contact** (`src/views/Contact.astro`) - location, email, Instagram, hours, FAQ
+- **Gallery** (`src/views/Gallery.astro`) - see below
 
-### Add Images
+### Add a Gallery Image
 
-Place images in `public/` and add them to the gallery items in `src/pages/gallery.astro`:
+Put the photo in `public/` and add an entry to `galleryItems` in `src/views/Gallery.astro`:
 
 ```js
-const galleryItems = [
-  { id: 2, title: 'Dragon Back Piece', category: 'Japanese', src: '/dragon.jpg' },
-  // ...
-];
+{
+  src: '/dragon.jpg',
+  category: 'traditional',          // must exist in categoryLabels
+  title: { en: 'Dragon Back Piece', el: 'Δράκος στην πλάτη' },
+},
 ```
+
+New categories go in `categoryLabels` with an English and Greek name. Filter
+buttons appear automatically once there is more than one category.
 
 ## Deployment (Cloudflare Pages)
 
@@ -103,7 +114,8 @@ wrangler pages deploy ./dist
 - [x] Booking via Instagram DM (no form backend needed)
 - [x] Add social media links
 - [ ] Optimize images for web
-- [ ] Add meta tags for SEO
+- [ ] Add meta tags for SEO (set `site` in astro.config.mjs once the domain is known)
+- [x] Greek version
 - [x] Lightbox for gallery
 
 ## License

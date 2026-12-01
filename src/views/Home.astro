@@ -1,0 +1,172 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { type Lang, localizePath } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const text = {
+  en: {
+    title: 'Sengeki Tattoo Studio | Tattoo Artist in Nea Smyrni, Athens',
+    tagline: 'Traditional Artistry. Modern Precision.',
+    viewGallery: 'View Gallery',
+    book: 'Book Appointment',
+    whatWeDo: 'What We Do',
+    features: [
+      {
+        title: 'Custom Designs',
+        body: 'Every piece is uniquely crafted to tell your story. From concept to completion, we work with you to create something meaningful.',
+      },
+      {
+        title: 'Traditional & Modern',
+        body: 'Specializing in Japanese traditional, irezumi, and contemporary styles. Honoring the old while embracing the new.',
+      },
+      {
+        title: 'Professional Studio',
+        body: 'Clean, safe, and welcoming environment. All equipment is sterilized and disposable. Your safety is our priority.',
+      },
+    ],
+  },
+  el: {
+    title: 'Sengeki Tattoo Studio | Τατουάζ στη Νέα Σμύρνη, Αθήνα',
+    tagline: 'Παραδοσιακή Τέχνη. Σύγχρονη Ακρίβεια.',
+    viewGallery: 'Δείτε τη Γκαλερί',
+    book: 'Κλείστε Ραντεβού',
+    whatWeDo: 'Τι Κάνουμε',
+    features: [
+      {
+        title: 'Προσωπικά Σχέδια',
+        body: 'Κάθε κομμάτι σχεδιάζεται μοναδικά για να πει τη δική σας ιστορία. Από την ιδέα μέχρι την ολοκλήρωση, δουλεύουμε μαζί σας για να δημιουργήσουμε κάτι με νόημα.',
+      },
+      {
+        title: 'Παραδοσιακό & Σύγχρονο',
+        body: 'Ειδίκευση στο ιαπωνικό παραδοσιακό τατουάζ (irezumi) και σε σύγχρονα στυλ. Τιμάμε το παλιό αγκαλιάζοντας το νέο.',
+      },
+      {
+        title: 'Επαγγελματικός Χώρος',
+        body: 'Καθαρό, ασφαλές και φιλόξενο περιβάλλον. Όλος ο εξοπλισμός είναι αποστειρωμένος και μιας χρήσης. Η ασφάλειά σας είναι προτεραιότητά μας.',
+      },
+    ],
+  },
+};
+
+const t = text[lang];
+---
+
+<BaseLayout title={t.title} lang={lang}>
+  <div class="hero">
+    <div class="container">
+      <h1>Sengeki Tattoo Studio</h1>
+      <p class="tagline">{t.tagline}</p>
+      <div class="cta-buttons">
+        <a href={localizePath('/gallery', lang)} class="btn btn-primary">{t.viewGallery}</a>
+        <a href={localizePath('/contact', lang)} class="btn btn-secondary">{t.book}</a>
+      </div>
+    </div>
+  </div>
+  
+  <section class="features container">
+    <h2>{t.whatWeDo}</h2>
+    <div class="feature-grid">
+      {t.features.map(f => (
+        <div class="feature-card">
+          <h3>{f.title}</h3>
+          <p>{f.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+  
+  <style>
+    .hero {
+      background: linear-gradient(rgba(10,10,10,0.75), rgba(10,10,10,0.9)), url('/turtle-hoju-jewels.jpg');
+      background-size: cover;
+      background-position: center;
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .tagline {
+      font-size: 1.5rem;
+      color: #ccc;
+      margin-bottom: 2rem;
+    }
+    
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .btn {
+      padding: 1rem 2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+    
+    .btn-primary {
+      background-color: var(--accent-color);
+      color: var(--bg-color);
+    }
+    
+    .btn-primary:hover {
+      background-color: #d4b577;
+    }
+    
+    .btn-secondary {
+      border: 2px solid var(--accent-color);
+      color: var(--accent-color);
+    }
+    
+    .btn-secondary:hover {
+      background-color: var(--accent-color);
+      color: var(--bg-color);
+    }
+    
+    .features {
+      padding: 4rem 2rem;
+    }
+    
+    .features h2 {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    
+    .feature-card {
+      background-color: var(--secondary-color);
+      padding: 2rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      transition: transform 0.3s;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .feature-card h3 {
+      margin-bottom: 1rem;
+    }
+  </style>
+</BaseLayout>
