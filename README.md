@@ -1,4 +1,4 @@
-# SengekiWeb - Tattoo Artist Portfolio
+# Nicolau Tattoos - Tattoo Artist Portfolio
 
 A static portfolio website for a professional tattoo artist, built with Astro.
 
@@ -124,4 +124,4 @@ MIT
 
 ---
 
-Built with ❤️ for Sengeki Tattoo Studio
+Built with ❤️ for Nicolau Tattoos

@@ -10,7 +10,7 @@ const { lang } = Astro.props;
 
 const text = {
   en: {
-    title: 'Sengeki Tattoo Studio | Tattoo Artist in Nea Smyrni, Athens',
+    title: 'Nicolau Tattoos | Tattoo Artist in Nea Smyrni, Athens',
     tagline: 'Traditional Artistry. Modern Precision.',
     viewGallery: 'View Gallery',
     book: 'Book Appointment',
@@ -31,7 +31,7 @@ const text = {
     ],
   },
   el: {
-    title: 'Sengeki Tattoo Studio | Τατουάζ στη Νέα Σμύρνη, Αθήνα',
+    title: 'Nicolau Tattoos | Τατουάζ στη Νέα Σμύρνη, Αθήνα',
     tagline: 'Παραδοσιακή Τέχνη. Σύγχρονη Ακρίβεια.',
     viewGallery: 'Δείτε τη Γκαλερί',
     book: 'Κλείστε Ραντεβού',
@@ -59,7 +59,7 @@ const t = text[lang];
 <BaseLayout title={t.title} lang={lang}>
   <div class="hero">
     <div class="container">
-      <h1>Sengeki Tattoo Studio</h1>
+      <h1>Nicolau Tattoos</h1>
       <p class="tagline">{t.tagline}</p>
       <div class="cta-buttons">
         <a href={localizePath('/gallery', lang)} class="btn btn-primary">{t.viewGallery}</a>
